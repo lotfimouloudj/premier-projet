@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="users-container">
+    <h1>👥 Utilisateurs</h1>
+    <p>Sélectionnez un utilisateur pour lui envoyer un message privé.</p>
+    
+    {% if users %}
+        <ul>
+            {% for user in users %}
+                <li>
+                    <strong>{{ user[1] }}</strong>
+                    <a href="{{ url_for('private_discussion', user_id=user[0]) }}" class="btn">Envoyer un message privé</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="aucun">Aucun autre utilisateur pour le moment.</p>
+    {% endif %}
+</div>
+{% endblock %}

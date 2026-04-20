@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="procedure-container">
+    <a href="{{ url_for('procedures') }}" class="retour">← Retour à la liste des démarches</a>
+    
+    {% if procedure %}
+        <div class="procedure-card">
+            <h1>{{ procedure[1] }}</h1>  <!-- Titre -->
+            <span class="categorie">Catégorie : {{ procedure[3] }}</span>  <!-- Catégorie -->
+            
+            <!-- Inclusion du template spécifique -->
+            {% include "procedures/" + procedure[4] %}
+            
+            <div class="info">
+                <p><strong>📌 Informations complémentaires :</strong></p>
+                <p>Pour plus d'informations sur cette démarche, n'hésitez pas à contacter le service dédié ou à poser vos questions dans la <a href="{{ url_for('discussion') }}">discussion publique</a>.</p>
+            </div>
+        </div>
+    {% else %}
+        <div class="non-trouve">
+            <p>❌ Désolé, cette démarche n'existe pas ou a été supprimée.</p>
+            <a href="{{ url_for('procedures') }}" class="btn">Voir toutes les démarches</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

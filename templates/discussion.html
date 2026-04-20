@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="discussion-container">
+    <h1>💬 Discussion publique</h1>
+    
+    <!-- Formulaire nouveau sujet -->
+    <div class="nouveau-sujet">
+        <h3>Créer un nouveau sujet</h3>
+        <form method="POST" action="{{ url_for('discussion') }}">
+            <input type="hidden" name="parent_id" value="">
+            <input type="text" name="sujet" placeholder="Objet du message" required>
+            <textarea name="content" placeholder="Votre message..." rows="3" required></textarea>
+            <button type="submit">Publier</button>
+        </form>
+    </div>
+    
+    <!-- Liste des messages -->
+    <div class="messages-liste">
+        <h3>📝 Discussions récentes</h3>
+        
+        {% if messages %}
+            {% for msg in messages %}
+                {% if not msg[5] %}  <!-- Affiche seulement les messages parents -->
+                    <div class="message-card">
+                        <div class="message-header">
+                            <strong class="sujet">📌 {{ msg[2] }}</strong>
+                            <span class="auteur">Par {{ msg[1] }}</span>
+                            <span class="date">{{ msg[4] }}</span>
+                        </div>
+                        <div class="message-content">
+                            <p>{{ msg[3] }}</p>
+                        </div>
+                        <div class="message-actions">
+                            <a href="{{ url_for('repondre', message_id=msg[0]) }}" class="btn-repondre">💬 Répondre</a>
+                        </div>
+                        
+                        <!-- Afficher les réponses -->
+                        {% for reponse in messages %}
+                            {% if reponse[5] == msg[0] %}
+                                <div class="reponse-card">
+                                    <div class="reponse-header">
+                                        <span class="auteur">↳ {{ reponse[1] }}</span>
+                                        <span class="date">{{ reponse[4] }}</span>
+                                    </div>
+                                    <div class="reponse-content">
+                                        <p>{{ reponse[3] }}</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p class="aucun-message">Aucun message pour le moment. Soyez le premier à publier !</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

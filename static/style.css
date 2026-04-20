@@ -1,0 +1,241 @@
+/* Styles généraux */
+body {
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* En-tête */
+.site-header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 15px 30px;
+    box-sizing: border-box;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.auth-links {
+    display: flex;
+    gap: 15px;
+}
+
+.auth-links a {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 2px solid #3498db;
+    border-radius: 25px;
+    background: transparent;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.auth-links a:hover {
+    background: #3498db;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52,152,219,0.3);
+}
+
+.auth-links a[href*="logout"] {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.auth-links a[href*="logout"]:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Navigation */
+nav {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    padding: 10px 0;
+}
+
+nav a {
+    color: #555;
+    text-decoration: none;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border-radius: 20px;
+    position: relative;
+}
+
+nav a:hover {
+    color: #3498db;
+    background: rgba(52,152,219,0.1);
+    transform: translateY(-2px);
+}
+
+/* Soulignement animé */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #3498db;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 70%;
+}
+
+/* Contenu principal avec image de fond */
+main {
+    min-height: 100vh;
+    background: url("/static/etuplus.jpeg") center/cover fixed no-repeat;
+    padding: 30px;
+    position: relative;
+}
+
+/* Overlay sombre */
+main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1;
+}
+
+main > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pied de page */
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 0;
+    color: #ccc;
+}
+
+/* Wrapper du contenu */
+.content-wrapper {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Formulaires */
+.login-container,
+.inscription-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.login-container h1,
+.inscription-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.login-container input,
+.inscription-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.login-container input:focus,
+.inscription-container input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52,152,219,0.3);
+}
+
+.login-container button,
+.inscription-container button {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-container button:hover,
+.inscription-container button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Discussion */
+.btn-repondre {
+    background: #3498db;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-repondre:hover {
+    background: #2980b9;
+}
+
+.reponse-card {
+    margin-left: 40px;
+    margin-top: 15px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-left: 3px solid #3498db;
+    border-radius: 8px;
+}
+
+.message-original {
+    background: #f0f7ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #3498db;
+}
+
+.form-reponse {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.retour {
+    display: inline-block;
+    margin-top: 20px;
+    color: #3498db;
+    text-decoration: none;
+}

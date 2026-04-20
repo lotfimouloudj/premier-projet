@@ -1,0 +1,24 @@
+{% extends "layout.html" %}  <!-- Hérite du template de base -->
+
+{% block content %}  <!-- Début du bloc contenu -->
+
+<div class="procedures-container">
+    <h1>📋 Démarches administratives</h1>  <!-- Titre de la page -->
+    
+    {% if procedures %}  <!-- Si des démarches existent -->
+        <ul>
+            {% for proc in procedures %}  <!-- Boucle sur chaque démarche -->
+                <li>
+                    <strong>{{ proc[1] }}</strong>  <!-- Titre -->
+                    <p>{{ proc[2] }}</p>  <!-- Description -->
+                    <span class="categorie">Catégorie : {{ proc[3] }}</span><br>  <!-- Catégorie -->
+                    <a href="{{ url_for('procedure', id=proc[0]) }}" class="btn">Voir les détails</a>  <!-- Lien détail -->
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}  <!-- Si aucune démarche -->
+        <p class="aucune">Aucune démarche disponible pour le moment.</p>
+    {% endif %}
+</div>
+
+{% endblock %}  <!-- Fin du bloc contenu -->

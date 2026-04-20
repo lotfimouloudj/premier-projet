@@ -1,0 +1,22 @@
+{% extends "layout.html" %}  <!-- Hérite du template de base -->
+
+{% block content %}  <!-- Début du bloc contenu -->
+<div class="inscription-container">
+    <h1>Inscription</h1>  <!-- Titre de la page -->
+    
+    <form method="POST">  <!-- Formulaire envoyé en POST -->
+        <label>Nom :</label>
+        <input type="text" name="name" required>  <!-- Champ nom obligatoire -->
+        
+        <label>Email :</label>
+        <input type="email" name="email" required>  <!-- Champ email obligatoire -->
+        
+        <label>Mot de passe :</label>
+        <input type="password" name="password" required>  <!-- Champ mot de passe masqué -->
+        
+        <button type="submit">S'inscrire</button>  <!-- Bouton d'envoi -->
+    </form>
+    
+    <p>Déjà un compte ? <a href="{{ url_for('login') }}">Se connecter</a></p>  <!-- Lien vers connexion -->
+</div>
+{% endblock %}  <!-- Fin du bloc contenu -->

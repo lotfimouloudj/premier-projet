@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Plateforme Étudiants Étrangers</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <!-- HEADER : En-tête fixe -->
+    <header class="site-header">
+        <div class="header-top">
+            <h1>Plateforme d'accompagnement</h1>  <!-- Titre à gauche -->
+            <div class="auth-links">  <!-- Boutons à droite -->
+                {% if session.user_id %}
+                    <a href="{{ url_for('logout') }}">Déconnexion</a>
+                {% else %}
+                    <a href="{{ url_for('login', next=request.path) }}">Connexion</a>
+                    <a href="{{ url_for('register', next=request.path) }}">Inscription</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- NAVIGATION : Barre de menu -->
+        <nav>
+            <a href="{{ url_for('index') }}">Accueil</a>
+            <a href="{{ url_for('procedures') }}">Démarches</a>
+            <a href="{{ url_for('discussion') }}">Discussion publique</a>
+        </nav>
+        <hr>
+    </header>
+
+    <!-- MAIN : Contenu principal -->
+    <main>
+        <div class="content-wrapper">
+            {% block content %}{% endblock %}  <!-- Zone où le contenu spécifique s'affiche -->
+        </div>
+    </main>
+
+    <!-- FOOTER : Pied de page -->
+    <footer>
+        <p>© 2026 - Plateforme d'accompagnement des étudiants étrangers</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}  <!-- Zone pour JavaScript supplémentaire -->
+</body>
+</html>

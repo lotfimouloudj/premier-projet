@@ -1,0 +1,28 @@
+{# Hérite du template de base layout.html #}
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="repondre-container">
+    <h1>💬 Répondre à la discussion</h1>
+    
+    {# Affichage du message original #}
+    <div class="message-original">
+        <h3>Sujet: {{ message[1] }}</h3>
+        <p>{{ message[2] }}</p>
+    </div>
+    
+    <div class="form-reponse">
+        <h3>Votre réponse</h3>
+        {# Formulaire de réponse, soumis à la route discussion #}
+        <form method="POST" action="{{ url_for('discussion') }}">
+            <input type="hidden" name="parent_id" value="{{ message[0] }}"> <!-- invisible -->
+            <input type="text" name="sujet" value="Re: {{ message[1] }}" required>
+            <textarea name="content" placeholder="Votre réponse..." rows="5" required></textarea>
+            <button type="submit">Envoyer la réponse</button>
+        </form>
+    </div>
+    
+    {# Lien retour #}
+    <a href="{{ url_for('discussion') }}" class="retour">← Retour à la discussion</a>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "layout.html" %}  <!-- Hérite du template de base -->
+
+{% block content %}  <!-- Début du bloc contenu -->
+<div class="accueil-container">
+    <h1>Bienvenue sur la plateforme</h1>
+    <p class="soustitre">Aide aux étudiants étrangers en France</p>
+    
+    <!-- Message d'accueil -->
+    <div class="message-bienvenue">
+        <p>Vous voulez étudier en France ou vous êtes bientôt arrivé ?</p>
+        <p>Vous ne savez pas quelles démarches faire ou où chercher des informations ?</p>
+        <p><strong>Ne vous inquiétez pas, nous sommes ici pour vous aider !</strong></p>
+        <p>Notre site vous simplifie la recherche : toutes les démarches à faire regroupées dans un seul lieu, détaillées et simplifiées, avec des groupes d'entraide pour s'entraider entre étudiants.</p>
+    </div>
+    
+    <!-- Boutons selon connexion -->
+    {% if not session.user_id %}
+        <div class="accueil-boutons">
+            <a href="{{ url_for('login') }}">Se connecter</a>
+            <a href="{{ url_for('register') }}">S'inscrire</a>
+        </div>
+    {% else %}
+        <div class="accueil-boutons">
+            <a href="{{ url_for('procedures') }}">📋 Voir les démarches</a>
+            <a href="{{ url_for('discussion') }}">💬 Discussion publique</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}  <!-- Fin du bloc contenu -->

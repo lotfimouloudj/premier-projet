@@ -91,5 +91,5 @@ def repondre(message_id):
     return render_template('repondre.html', message=message_original)
 
 # LANCEMENT DE L'APPLICATION
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
